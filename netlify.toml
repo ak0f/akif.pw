@@ -1,0 +1,13 @@
+# Site is offline: only the black page in offline/ is published.
+# To bring the portfolio back, revert the commit that added this file.
+[build]
+  command = "echo offline"
+  publish = "offline"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"
